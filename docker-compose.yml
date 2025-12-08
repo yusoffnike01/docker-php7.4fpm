@@ -2,18 +2,20 @@ version: '3.8'
 
 services:
   app:
-    build: .
-    image: myfisv2-php-fpm
+    image: yusoffnike01/myfisv2-php:1.3
+    user: '973:972'
     container_name: myfisv2-app
-    restart: unless-stopped
+    restart: always
     working_dir: /home/myfisv2.tourism.gov.my
     volumes:
       # Map folder root projek (path penuh) ke path yang SAMA di dalam container
       - /home/myfisv2.tourism.gov.my:/home/myfisv2.tourism.gov.my
-      - ./php.ini:/usr/local/etc/php/php.ini
+      # - ./php.ini:/usr/local/etc/php/php.ini
+      - ./php.ini:/usr/local/etc/php/conf.d/custom.ini
+      - ./www.conf:/usr/local/etc/php-fpm.d/www.conf
       - /appset:/appset
     ports:
-      - "127.0.0.1:9000:9000"
+      - "9000:9000"
     networks:
       - myfisv2-network
 

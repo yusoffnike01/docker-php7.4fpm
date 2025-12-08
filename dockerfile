@@ -43,5 +43,9 @@ RUN docker-php-ext-install opcache
 ENV TZ=Asia/Kuala_Lumpur
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
+# Create nginx group and user with matching UID/GID from host server
+RUN groupadd -g 972 nginx && \
+    useradd -u 973 -g nginx -s /bin/bash -m nginx
+
 EXPOSE 9000
 CMD ["php-fpm"]
